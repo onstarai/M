@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>정보수업 지도안</title>
+
+<style>
+html, body{
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+}
+
+/* 상단 메뉴 */
+#top{
+    height:36px;
+    padding:4px 8px;
+    border-bottom:1px solid #ccc;
+    background:#f5f5f5;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+/* 아주 작은 드롭다운 */
+#fileSelect{
+    width:330px;
+    height:24px;
+    font-size:12px;
+}
+
+#teacherMail{
+    font-size:12px;
+    font-weight:bold;
+    color:#17324d;
+    text-decoration:none;
+    white-space:nowrap;
+}
+
+#teacherMail:hover{
+    color:#2f6fa3;
+    text-decoration:underline;
+}
+
+/* 본문 */
+#main{
+    width:100%;
+    height:calc(100vh - 36px);
+    border:none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="top">
+<select id="fileSelect"
+onchange="loadPage(this.value)">
+
+<option value="000.html">정보수업 연간계획</option>
+<option value="a00.html">정보수행과제 프로젝트</option>
+<option value="a01.html">정보01차시 학습지도안</option>
+<option value="a02.html">정보02차시 학습지도안</option>
+<option value="a03.html">정보03차시 학습지도안</option>
+<option value="a04.html">정보04차시 학습지도안</option>
+<option value="a05.html">정보05차시 학습지도안</option>
+<option value="a06.html">정보06차시 학습지도안</option>
+<option value="a07.html">정보07차시 학습지도안</option>
+<option value="a08.html">정보08차시 학습지도안</option>
+<option value="a09.html">정보09차시 학습지도안</option>
+<option value="a10.html">정보10차시 학습지도안</option>
+<option value="a11.html">정보11차시 학습지도안</option>
+<option value="a12.html">정보12차시 학습지도안</option>
+<option value="a13.html">정보13차시 학습지도안</option>
+<option value="a14.html">정보14차시 학습지도안</option>
+<option value="a15.html">정보15차시 학습지도안</option>
+<option value="a16.html">정보16차시 학습지도안</option>
+<option value="a17.html">정보17차시 학습지도안</option>
+<option value="a18.html">정보18차시 학습지도안</option>
+<option value="a19.html">정보19차시 학습지도안</option>
+<option value="a20.html">정보20차시 학습지도안</option>
+<option value="a21.html">정보21차시 학습지도안</option>
+<option value="a22.html">정보22차시 학습지도안</option>
+<option value="a23.html">정보23차시 학습지도안</option>
+<option value="a24.html">정보24차시 학습지도안</option>
+<option value="a25.html">정보25차시 학습지도안</option>
+<option value="a26.html">정보26차시 학습지도안</option>
+<option value="a27.html">정보27차시 학습지도안</option>
+<option value="a28.html">정보28차시 학습지도안</option>
+<option value="a29.html">정보29차시 학습지도안</option>
+<option value="a30.html">정보30차시 학습지도안</option>
+<option value="a31.html">정보31차시 학습지도안</option>
+<option value="a32.html">정보32차시 학습지도안</option>
+<option value="a33.html">정보33차시 학습지도안</option>
+<option value="a34.html">정보34차시 학습지도안</option>
+<option value="a35.html">정보35차시 학습지도안</option>
+<option value="a36.html">정보36차시 학습지도안</option>
+<option value="a37.html">정보37차시 학습지도안</option>
+<option value="a38.html">정보38차시 학습지도안</option>
+<option value="a39.html">정보39차시 학습지도안</option>
+<option value="a40.html">정보40차시 학습지도안</option>
+<option value="a41.html">정보41차시 학습지도안</option>
+<option value="a42.html">정보42차시 학습지도안</option>
+<option value="a43.html">정보43차시 학습지도안</option>
+<option value="a44.html">정보44차시 학습지도안</option>
+<option value="a45.html">정보45차시 학습지도안</option>
+<option value="a46.html">정보46차시 학습지도안</option>
+<option value="a47.html">정보47차시 학습지도안</option>
+<option value="a48.html">정보48차시 학습지도안</option>
+<option value="a49.html">정보49차시 학습지도안</option>
+<option value="a50.html">정보50차시 학습지도안</option>
+<option value="a51.html">정보51차시 학습지도안</option>
+<option value="a52.html">정보52차시 학습지도안</option>
+<option value="a53.html">정보53차시 학습지도안</option>
+<option value="a54.html">정보54차시 학습지도안</option>
+<option value="a55.html">정보55차시 학습지도안</option>
+<option value="a56.html">정보56차시 학습지도안</option>
+<option value="a57.html">정보57차시 학습지도안</option>
+<option value="a58.html">정보58차시 학습지도안</option>
+<option value="a59.html">정보59차시 학습지도안</option>
+<option value="a60.html">정보60차시 학습지도안</option>
+<option value="a61.html">정보61차시 학습지도안</option>
+<option value="a62.html">정보62차시 학습지도안</option>
+<option value="a63.html">정보63차시 학습지도안</option>
+<option value="a64.html">정보64차시 학습지도안</option>
+<option value="a65.html">정보65차시 학습지도안</option>
+<option value="a66.html">정보66차시 학습지도안</option>
+<option value="a67.html">정보67차시 학습지도안</option>
+<option value="a68.html">정보68차시 학습지도안</option>
+
+</select>
+
+<a id="teacherMail"
+   href="https://mail.google.com/mail/?view=cm&fs=1&to=onstar6395@js.hs.kr"
+   target="_blank"
+   style="font-size:12px;font-weight:bold;text-decoration:none;color:#17324d;">
+    📧 선생님 Gmail: onstar6395@js.hs.kr
+</a>
+
+</div>
+
+<iframe
+    id="main"
+    src="000.html">
+</iframe>
+
+<script>
+function loadPage(file){
+    document.getElementById("main").src = file;
+}
+</script>
+
+</body>
+</html>
+
