@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>2027 정보 제26차시 학습지도안</title><style> *{box-sizing:border-box}body{margin:0;background:#edf2f7;color:#172b40;font:16px/1.75 'Malgun Gothic',sans-serif}main{max-width:1000px;margin:auto;padding:24px}header{background:#163b59;color:white;padding:32px;border-radius:16px}h1{margin:0}section{background:white;padding:24px;margin:18px 0;border-radius:12px}h2{border-left:5px solid #087e8b;padding-left:12px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d8e1e9;padding:9px;text-align:left}th{background:#e4eff4}pre{background:#172b40;color:#fff;padding:16px;overflow:auto;border-radius:8px}button{background:#176b78;color:white;border:0;padding:10px 16px;border-radius:6px;cursor:pointer;margin:5px}input{padding:8px}label{display:block;padding:5px}fieldset{border:1px solid #d8e1e9;margin:14px 0;border-radius:8px} .feedback{white-space:pre-wrap;background:#edf2f7;padding:12px}nav{display:flex;flex-wrap:wrap;gap:12px;padding:12px}a{color:#176b78} @media print{button,nav{display:none}section{break-inside:auto}pre,fieldset{break-inside:avoid}body{background:white}header{background:white;color:black}}
+.decomp{margin:16px 0;padding:12px;border:1px solid #d8e1e9;border-radius:14px}.decomp svg{display:block;width:100%;height:auto;max-width:740px;margin:auto}.decomp figcaption{font-size:14px;color:#43596a}.sim{padding:20px;border:1px solid #c8dce3;border-radius:14px;background:#f6fafb}.simstep{background:white;border:1px solid #d8e1e9;border-radius:10px;padding:16px}.simstep strong{display:block;font-size:28px;color:#176b78}.simstep p{margin:4px 0}.down{text-align:center;color:#176b78;font-size:24px}.pack{display:inline-flex;gap:5px;padding:7px;margin:4px;border:1px solid #c8dce3;border-radius:6px}.snack{width:18px;height:18px;border-radius:50%;background:#176b78;display:inline-block}.snack.extra{background:#cbd5df}</style><main><header>2027 정보 · 개념기반 목표지향 수업<h1>26. 탐색 방법 비교</h1>알고리즘과 프로그래밍 · 9정03-03 · 1학기 13주차</header><nav><a href="#goal">학습목표</a><a href="#concept">개념</a><a href="#practice">파이썬</a><a href="#quiz">형성평가</a><button onclick="print()">인쇄 / PDF 저장</button></nav><section><h2>01. 수업 시작 멘트</h2><p>수학에서 구간을 절반씩 나누면 범위가 빠르게 줄어듭니다. 과학에서는 측정 범위를 좁혀 미지의 값을 찾습니다. 정보과학에서는 정렬된 자료의 가운데 값을 비교하여 탐색 범위를 줄입니다. 오늘은 같은 목표를 찾는 두 방법의 비교 횟수를 측정해 봅시다.</p></section><section id="goal"><h2>02. 개념기반 학습목표</h2><p>연간계획 목표: 탐색 방법 비교 결과를 설명하거나 시연한다. 평가 증거: 실습 산출물 및 관찰 기록.</p><ul><li>지식: 선형 탐색과 이진 탐색의 원리와 전제 조건을 설명한다.</li><li>기능: 두 탐색을 구현하고 비교 횟수를 측정한다.</li><li>이해: 정렬과 탐색 범위 축소의 관계를 설명한다.</li><li>전이: 자료의 특성에 맞는 탐색 방법을 선택하고 근거를 제시한다.</li></ul><p><b>핵심 일반화:</b> 자료의 특성과 탐색 조건에 따라 적절한 알고리즘을 선택하면 효율적인 문제 해결이 가능하다.</p><p><b>탐구 질문:</b> 이진 탐색은 언제 유리하며 정렬 비용은 왜 고려해야 할까?</p></section><section id="concept"><h2>03. 개념 상세 설명 — 탐색 방법 비교</h2><table><tr><th>개념</th><th>의미</th></tr><tr><td>선형 탐색</td><td>첫 원소부터 차례로 비교. 정렬 불필요.</td></tr><tr><td>이진 탐색</td><td>정렬된 자료에서 가운데 원소와 비교하여 절반가량의 후보를 제거.</td></tr><tr><td>탐색 범위</td><td>아직 목표가 있을 수 있는 인덱스 구간 [low, high].</td></tr><tr><td>중간 인덱스</td><td>(low + high) // 2</td></tr><tr><td>종료 조건</td><td>목표 발견 또는 후보 소진(low &gt; high).</td></tr><tr><td>비교 횟수</td><td>검사한 원소 수. 실제 실행 시간과 구별한다.</td></tr><tr><td>시간 복잡도</td><td>선형 최악 O(n), 이진 최악 O(log n), 둘 다 최선 O(1).</td></tr></table><figure class="decomp"><h3>탐색 방법의 핵심 원리</h3><svg aria-label="목표 12 탐색 비교" role="img" style="max-width:760px" viewbox="0 0 700 290" width="100%"><text fill="#163b59" font-size="19" font-weight="bold" x="20" y="33">선형 탐색 — 6회 비교</text><rect fill="#176b78" height="43" rx="6" width="80" x="20" y="48"></rect><text fill="white" font-size="19" text-anchor="middle" x="60" y="76">2</text><text font-size="13" text-anchor="middle" x="60" y="108">1회</text><rect fill="#176b78" height="43" rx="6" width="80" x="114" y="48"></rect><text fill="white" font-size="19" text-anchor="middle" x="154" y="76">4</text><text font-size="13" text-anchor="middle" x="154" y="108">2회</text><rect fill="#176b78" height="43" rx="6" width="80" x="208" y="48"></rect><text fill="white" font-size="19" text-anchor="middle" x="248" y="76">6</text><text font-size="13" text-anchor="middle" x="248" y="108">3회</text><rect fill="#176b78" height="43" rx="6" width="80" x="302" y="48"></rect><text fill="white" font-size="19" text-anchor="middle" x="342" y="76">8</text><text font-size="13" text-anchor="middle" x="342" y="108">4회</text><rect fill="#176b78" height="43" rx="6" width="80" x="396" y="48"></rect><text fill="white" font-size="19" text-anchor="middle" x="436" y="76">10</text><text font-size="13" text-anchor="middle" x="436" y="108">5회</text><rect fill="#25805c" height="43" rx="6" width="80" x="490" y="48"></rect><text fill="white" font-size="19" text-anchor="middle" x="530" y="76">12</text><text font-size="13" text-anchor="middle" x="530" y="108">6회</text><rect fill="#e2e8f0" height="43" rx="6" width="80" x="584" y="48"></rect><text fill="#334155" font-size="19" text-anchor="middle" x="624" y="76">14</text><text fill="#163b59" font-size="19" font-weight="bold" x="20" y="150">이진 탐색 — 2회 비교</text><rect fill="#e2e8f0" height="43" rx="6" width="80" x="20" y="165"></rect><text fill="#334155" font-size="19" text-anchor="middle" x="60" y="193">2</text><rect fill="#e2e8f0" height="43" rx="6" width="80" x="114" y="165"></rect><text fill="#334155" font-size="19" text-anchor="middle" x="154" y="193">4</text><rect fill="#e2e8f0" height="43" rx="6" width="80" x="208" y="165"></rect><text fill="#334155" font-size="19" text-anchor="middle" x="248" y="193">6</text><rect fill="#176b78" height="43" rx="6" width="80" x="302" y="165"></rect><text fill="white" font-size="19" text-anchor="middle" x="342" y="193">8</text><text font-size="13" text-anchor="middle" x="342" y="225">1회</text><rect fill="#e2e8f0" height="43" rx="6" width="80" x="396" y="165"></rect><text fill="#334155" font-size="19" text-anchor="middle" x="436" y="193">10</text><rect fill="#e2e8f0" height="43" rx="6" width="80" x="490" y="165"></rect><text fill="#334155" font-size="19" text-anchor="middle" x="530" y="193">12</text><rect fill="#e2e8f0" height="43" rx="6" width="80" x="584" y="165"></rect><text fill="#334155" font-size="19" text-anchor="middle" x="624" y="193">14</text><path d="M342 230 V244 H530" fill="none" stroke="#176b78" stroke-width="2"></path><text fill="#25805c" font-size="16" text-anchor="middle" x="530" y="265">2회: 12 발견</text></svg><figcaption>동일한 정렬 자료에서 목표값 12를 찾는 과정</figcaption></figure><table><tr><th>비교 항목</th><th>선형 탐색</th><th>이진 탐색</th></tr><tr><td>영어 명칭</td><td>Linear Search</td><td>Binary Search</td></tr><tr><td>탐색 방법</td><td>순차 비교</td><td>중간값 비교</td></tr><tr><td>정렬 필요 여부</td><td>불필요</td><td>필요</td></tr><tr><td>탐색 범위</td><td>한 원소씩 감소</td><td>절반가량 감소</td></tr><tr><td>최선의 시간 복잡도</td><td>O(1)</td><td>O(1)</td></tr><tr><td>최악의 시간 복잡도</td><td>O(n)</td><td>O(log n)</td></tr><tr><td>구현 난이도</td><td>비교적 간단</td><td>비교적 복잡</td></tr></table><p>이진 탐색에서 가운데 값보다 목표가 크면 low = mid + 1, 작으면 high = mid - 1로 갱신한다. 같은 값이 여러 개라면 일반 이진 탐색은 첫 위치를 보장하지 않는다. 정렬되지 않은 자료에는 그대로 적용할 수 없다.</p><h2>04. 본문 학습 내용</h2><h3>활동 1. 두 탐색 동시 모의실험</h3><div class="simcard sim"><h3>선형 탐색 vs 이진 탐색 실험실</h3><label>목표값 <input id="target26" step="1" type="number" value="12"/></label><p>자료: [2, 4, 6, 8, 10, 12, 14]</p><h4>선형 탐색</h4><div id="linear26" style="display:flex;gap:6px;flex-wrap:wrap"></div><p id="lt26"></p><p id="lh26"></p><h4>이진 탐색</h4><div id="binary26" style="display:flex;gap:6px;flex-wrap:wrap"></div><p id="bt26"></p><p id="bh26"></p><button id="next26">한 단계 비교</button> <button id="reset26">초기값 복원</button><p>노란색: 현재 비교, 초록색: 발견, 회색: 후보 제외.</p><p>목표값을 2, 8, 12, 15로 변경하면서 두 알고리즘의 비교 횟수를 관찰하세요.</p></div><h3>활동 2. 비교 결과 해석</h3><table><tr><th>목표</th><th>선형 비교</th><th>이진 비교</th></tr><tr><td>2</td><td>1</td><td>3</td></tr><tr><td>8</td><td>4</td><td>1</td></tr><tr><td>12</td><td>6</td><td>2</td></tr><tr><td>15 (없음)</td><td>7</td><td>3</td></tr></table><p>정렬된 자료에서 반복 탐색하면 이진 탐색이 유리할 수 있다. 단 한 번의 탐색이라면 정렬 비용까지 고려한다. 비교 횟수만으로 실제 실행 시간을 단정하지 않는다.</p><h3>탐색 알고리즘의 효율성 비교</h3><figure class="decomp"><h4>자료 크기에 따른 최악의 비교 횟수</h4><svg aria-label="자료 크기별 최악 비교 횟수 그래프" role="img" viewbox="0 0 680 320" width="100%"><path d="M65 260.0 H630" stroke="#d8e1e9"></path><text font-size="12" text-anchor="end" x="55" y="264.0">0회</text><path d="M65 205.6 H630" stroke="#d8e1e9"></path><text font-size="12" text-anchor="end" x="55" y="209.6">64회</text><path d="M65 151.2 H630" stroke="#d8e1e9"></path><text font-size="12" text-anchor="end" x="55" y="155.2">128회</text><path d="M65 96.80000000000001 H630" stroke="#d8e1e9"></path><text font-size="12" text-anchor="end" x="55" y="100.80000000000001">192회</text><path d="M65 42.400000000000006 H630" stroke="#d8e1e9"></path><text font-size="12" text-anchor="end" x="55" y="46.400000000000006">256회</text><text font-size="13" text-anchor="middle" x="65" y="282">8개</text><text font-size="13" text-anchor="middle" x="175" y="282">16개</text><text font-size="13" text-anchor="middle" x="285" y="282">32개</text><text font-size="13" text-anchor="middle" x="395" y="282">64개</text><text font-size="13" text-anchor="middle" x="505" y="282">128개</text><text font-size="13" text-anchor="middle" x="615" y="282">256개</text><polyline fill="none" points="65,253.2 175,246.4 285,232.8 395,205.6 505,151.2 615,42.400000000000006" stroke="#1685b6" stroke-width="3"></polyline><circle cx="65" cy="253.2" fill="#1685b6" r="4"></circle><text fill="#1685b6" font-size="11" text-anchor="middle" x="65" y="244.2">8</text><circle cx="175" cy="246.4" fill="#1685b6" r="4"></circle><text fill="#1685b6" font-size="11" text-anchor="middle" x="175" y="237.4">16</text><circle cx="285" cy="232.8" fill="#1685b6" r="4"></circle><text fill="#1685b6" font-size="11" text-anchor="middle" x="285" y="223.8">32</text><circle cx="395" cy="205.6" fill="#1685b6" r="4"></circle><text fill="#1685b6" font-size="11" text-anchor="middle" x="395" y="196.6">64</text><circle cx="505" cy="151.2" fill="#1685b6" r="4"></circle><text fill="#1685b6" font-size="11" text-anchor="middle" x="505" y="142.2">128</text><circle cx="615" cy="42.400000000000006" fill="#1685b6" r="4"></circle><text fill="#1685b6" font-size="11" text-anchor="middle" x="615" y="33.400000000000006">256</text><polyline fill="none" points="65,256.6 175,255.75 285,254.9 395,254.05 505,253.2 615,252.35" stroke="#176b78" stroke-width="3"></polyline><circle cx="65" cy="256.6" fill="#176b78" r="4"></circle><text fill="#176b78" font-size="11" text-anchor="middle" x="65" y="272.6">4</text><circle cx="175" cy="255.75" fill="#176b78" r="4"></circle><text fill="#176b78" font-size="11" text-anchor="middle" x="175" y="271.75">5</text><circle cx="285" cy="254.9" fill="#176b78" r="4"></circle><text fill="#176b78" font-size="11" text-anchor="middle" x="285" y="270.9">6</text><circle cx="395" cy="254.05" fill="#176b78" r="4"></circle><text fill="#176b78" font-size="11" text-anchor="middle" x="395" y="270.05">7</text><circle cx="505" cy="253.2" fill="#176b78" r="4"></circle><text fill="#176b78" font-size="11" text-anchor="middle" x="505" y="269.2">8</text><circle cx="615" cy="252.35" fill="#176b78" r="4"></circle><text fill="#176b78" font-size="11" text-anchor="middle" x="615" y="268.35">9</text><text fill="#1685b6" x="180" y="310">● 선형 탐색</text><text fill="#176b78" x="390" y="310">● 이진 탐색</text></svg></figure><table><tr><th>자료 개수</th><th>선형 탐색</th><th>이진 탐색</th></tr><tr><td>8</td><td>8회</td><td>4회</td></tr><tr><td>16</td><td>16회</td><td>5회</td></tr><tr><td>32</td><td>32회</td><td>6회</td></tr><tr><td>64</td><td>64회</td><td>7회</td></tr><tr><td>128</td><td>128회</td><td>8회</td></tr><tr><td>256</td><td>256회</td><td>9회</td></tr></table><p>자료의 개수가 두 배로 증가하면 선형 탐색의 최악 비교 횟수는 두 배, 이진 탐색은 한 번 증가한다. 이진 탐색은 정렬된 자료를 전제로 한다.</p><h3>45분 교수·학습 과정</h3><table><tr><th>단계</th><th>시간</th><th>활동</th></tr><tr><td>도입</td><td>5분</td><td>숫자 맞히기</td></tr><tr><td>탐구</td><td>10분</td><td>범위 축소 원리와 예측</td></tr><tr><td>실습</td><td>15분</td><td>모의실험과 예제 1~3</td></tr><tr><td>평가</td><td>12분</td><td>형성평가</td></tr><tr><td>정리</td><td>3분</td><td>선택 근거 발표</td></tr></table><p>예제 4~6은 심화 실습으로 활용한다.</p></section><section id="practice"><h2>05. 개념 관련 파이썬 코드 6개</h2><table><tr><th>예제</th><th>실습 주제</th><th>핵심 학습 내용</th></tr><tr><td>01</td><td>선형 탐색 비교 횟수</td><td>enumerate(), 누적 변수</td></tr><tr><td>02</td><td>이진 탐색 구현</td><td>while, low, high, mid</td></tr><tr><td>03</td><td>동일 자료 탐색 비교</td><td>함수, 반환값, 비교 횟수</td></tr><tr><td>04</td><td>정렬 전제 조건 확인</td><td>sorted(), 탐색 오류</td></tr><tr><td>05</td><td>자료 크기별 최악 비교</td><td>range(), 시간 복잡도</td></tr><tr><td>06</td><td>경계 사례 검증</td><td>빈 리스트, assert</td></tr></table><h3>예제 1. 선형 탐색 비교 횟수</h3><button onclick="copyCode(1)">코드 복사</button><pre id="code1">def linear(a, t):
+    count = 0
+    for i, x in enumerate(a):
+        count += 1
+        if x == t:
+            return i, count
+    return -1, count
+print(linear([2,4,6,8,10,12,14], 12))</pre><p><b>상세 설명:</b> enumerate로 위치와 값을 얻고 검사할 때마다 count를 증가시킨다. 반환 튜플은 인덱스와 비교 횟수이다.</p><b>실행 결과</b><pre>(5, 6)
+</pre><p><b>확장 탐구:</b> 목표를 2로 바꾼다.</p><h3>예제 2. 이진 탐색 구현</h3><button onclick="copyCode(2)">코드 복사</button><pre id="code2">def binary_search(a, t):
+    low, high = 0, len(a) - 1
+    count = 0
+    while low &lt;= high:
+        mid = (low + high) // 2
+        count += 1
+        if a[mid] == t:
+            return mid, count
+        if a[mid] &lt; t:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1, count
+print(binary_search([2,4,6,8,10,12,14], 12))
+print(binary_search([2,4,6,8,10,12,14], 15))</pre><p><b>상세 설명:</b> low와 high는 후보 구간의 양 끝이다. mid에서 일치하면 반환하고 아니면 비교 결과에 따라 한쪽 범위를 제거한다. 후보가 없으면 -1을 반환한다.</p><b>실행 결과</b><pre>(5, 2)
+(-1, 3)
+</pre><p><b>확장 탐구:</b> 목표 15를 시험한다.</p><h3>예제 3. 동일 자료 비교</h3><button onclick="copyCode(3)">코드 복사</button><pre id="code3">def linear(a, t):
+    count = 0
+    for i, x in enumerate(a):
+        count += 1
+        if x == t:
+            return i, count
+    return -1, count
+def binary(a, t):
+    low, high = 0, len(a) - 1
+    count = 0
+    while low &lt;= high:
+        mid = (low + high) // 2
+        count += 1
+        if a[mid] == t:
+            return mid, count
+        if a[mid] &lt; t:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1, count
+a = [2,4,6,8,10,12,14]
+for t in [2,8,12,15]:
+    print(t, linear(a,t)[1], binary(a,t)[1])</pre><p><b>상세 설명:</b> 같은 자료와 목표로 두 함수의 비교 횟수를 측정한다. 첫 원소에서는 선형 탐색이 더 적게 비교할 수 있다.</p><b>실행 결과</b><pre>2 1 3
+8 4 1
+12 6 2
+15 7 3
+</pre><p><b>확장 탐구:</b> 목표 14를 추가한다.</p><h3>예제 4. 정렬 전제 확인</h3><button onclick="copyCode(4)">코드 복사</button><pre id="code4">def binary(a, t):
+    low, high = 0, len(a) - 1
+    count = 0
+    while low &lt;= high:
+        mid = (low + high) // 2
+        count += 1
+        if a[mid] == t:
+            return mid, count
+        if a[mid] &lt; t:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1, count
+a = [9, 2, 7, 4]
+print(binary(a, 9))
+b = sorted(a)
+print(b, binary(b, 9))</pre><p><b>상세 설명:</b> 정렬되지 않은 자료에서 이진 탐색은 존재하는 값도 놓칠 수 있다. sorted는 새 정렬 리스트를 만들며 반환 위치는 정렬된 자료 기준이다.</p><b>실행 결과</b><pre>(-1, 3)
+[2, 4, 7, 9] (3, 3)
+</pre><p><b>확장 탐구:</b> 원래 인덱스와 정렬 후 인덱스를 비교한다.</p><h3>예제 5. 자료 크기별 최악 비교</h3><button onclick="copyCode(5)">코드 복사</button><pre id="code5">def linear(a, t):
+    count = 0
+    for i, x in enumerate(a):
+        count += 1
+        if x == t:
+            return i, count
+    return -1, count
+def binary(a, t):
+    low, high = 0, len(a) - 1
+    count = 0
+    while low &lt;= high:
+        mid = (low + high) // 2
+        count += 1
+        if a[mid] == t:
+            return mid, count
+        if a[mid] &lt; t:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1, count
+for n in [8,16,32,64]:
+    a = list(range(n))
+    print(n, linear(a,n)[1], binary(a,n)[1])</pre><p><b>상세 설명:</b> 존재하지 않는 목표 n을 사용한다. 선형은 n회, 이진은 이 예에서 4,5,6,7회 비교한다.</p><b>실행 결과</b><pre>8 8 4
+16 16 5
+32 32 6
+64 64 7
+</pre><p><b>확장 탐구:</b> 128개로 확장한다.</p><h3>예제 6. 경계 사례 검증</h3><button onclick="copyCode(6)">코드 복사</button><pre id="code6">def linear(a, t):
+    count = 0
+    for i, x in enumerate(a):
+        count += 1
+        if x == t:
+            return i, count
+    return -1, count
+def binary(a, t):
+    low, high = 0, len(a) - 1
+    count = 0
+    while low &lt;= high:
+        mid = (low + high) // 2
+        count += 1
+        if a[mid] == t:
+            return mid, count
+        if a[mid] &lt; t:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1, count
+for a,t in [([],3),([3],3),([3],4),([1,3,5],5)]:
+    assert linear(a,t)[0] == binary(a,t)[0]
+print("검증 통과")</pre><p><b>상세 설명:</b> 빈 리스트, 단일 원소, 실패와 마지막 위치를 검증한다. 중복 자료에서는 반환 위치가 다를 수 있으므로 존재 여부를 비교해야 한다.</p><b>실행 결과</b><pre>검증 통과
+</pre><p><b>확장 탐구:</b> 중복값 검증을 추가한다.</p></section><section><h2>06. 수업 마무리 멘트</h2><p>소설의 탐정은 모든 단서를 살피기도 하고, 결정적인 단서로 가능성을 좁히기도 합니다. 예술가는 화면 전체를 관찰하면서 필요한 부분에 집중합니다. 철학에서 좋은 판단은 전제와 근거를 살피는 데서 시작합니다. 빠른 방법만이 아니라 상황에 맞는 방법을 선택하는 지혜를 기억합시다.</p></section><section id="quiz"><h2>07. 형성평가</h2><p>OX 5문항, 옳은 것 3개 고르기 5지선다 5문항. 각 10점, 총 100점. 복수선택은 정확히 세 정답을 모두 선택해야 정답이며 부분점수는 없습니다.</p><form id="exam"><label>학번 <input id="sid" inputmode="numeric" pattern="[0-9]+" required=""/></label><label>이름 <input id="student" required=""/></label><div id="questions"></div><button type="submit">제출 및 채점</button><button disabled="" id="save" type="button">결과 TXT 저장</button></form><div aria-live="polite" id="result"></div></section><section><h2>08. 학습 성찰</h2><p>두 탐색의 비교 횟수를 기록하고, 정렬되지 않은 자료에서 어떤 방법을 선택할지 근거를 설명하자. 이진 탐색이 항상 더 빠른가?</p><textarea placeholder="실험 결과와 근거를 기록하세요" rows="4" style="width:95%"></textarea></section></main><script>const Q=[["이진 탐색은 오름차순 정렬 자료에서 가운데 값을 비교한다.", ["O", "X"], [0], ["정렬 순서를 이용해 후보를 줄인다.", "정렬 순서를 이용해 후보를 줄인다."]], ["선형 탐색에는 반드시 정렬이 필요하다.", ["O", "X"], [1], ["순차 비교이므로 정렬이 필요 없다.", "순차 비교이므로 정렬이 필요 없다."]], ["이진 탐색은 항상 선형 탐색보다 비교 횟수가 적다.", ["O", "X"], [1], ["첫 원소가 목표라면 선형이 더 적을 수 있다.", "첫 원소가 목표라면 선형이 더 적을 수 있다."]], ["빈 리스트는 두 방법 모두 원소 비교 없이 실패한다.", ["O", "X"], [0], ["후보가 처음부터 없다.", "후보가 처음부터 없다."]], ["이진 탐색의 최악 비교 횟수는 자료 크기에 선형 비례한다.", ["O", "X"], [1], ["최악 시간 복잡도는 O(log n)이다.", "최악 시간 복잡도는 O(log n)이다."]], ["두 탐색의 특징으로 옳은 것 3개", ["선형은 정렬 불필요", "이진은 가운데 비교", "이진은 정렬 전제", "선형은 항상 절반 제거", "이진은 항상 첫 원소 비교"], [0, 1, 2], ["순차 비교한다.", "중간 원소를 검사한다.", "순서를 이용한다.", "선형은 한 원소씩 검사한다.", "가운데부터 검사한다."]], ["[2,4,6,8,10,12,14]에서 목표 12에 관한 옳은 것 3개", ["선형 6회", "이진 첫 비교 8", "이진 2회", "선형 2회", "반환 인덱스 6"], [0, 1, 2], ["여섯 번째 원소이다.", "중간 인덱스 3이다.", "8 다음 12이다.", "6회 필요하다.", "인덱스는 5이다."]], ["오름차순 이진 탐색의 범위 갱신으로 옳은 것 3개", ["목표가 크면 low=mid+1", "목표가 작으면 high=mid-1", "일치하면 성공 종료", "불일치하면 무조건 종료", "low>high이면 계속 반복"], [0, 1, 2], ["오른쪽 후보를 남긴다.", "왼쪽 후보를 남긴다.", "목표를 발견했다.", "후보가 남으면 계속한다.", "후보가 없어 실패한다."]], ["효율 비교에 관한 옳은 것 3개", ["선형 최악 O(n)", "이진 최악 O(log n)", "정렬 비용 고려 필요", "이진은 언제나 더 빠름", "비교 횟수는 실제 시간과 항상 동일"], [0, 1, 2], ["전체를 검사할 수 있다.", "범위가 절반가량 감소한다.", "전처리 비용도 중요하다.", "자료와 목표에 따라 다르다.", "실행 환경과 기타 연산도 영향을 준다."]], ["탐색 검증에 관한 옳은 것 3개", ["빈 자료 검사", "목표가 없는 경우 검사", "중복값에서 이진은 첫 위치 보장 안 함", "정렬되지 않아도 이진은 항상 정확", "목표가 없으면 성공 반환"], [0, 1, 2], ["경계 사례이다.", "실패 처리를 확인한다.", "일치한 중간 위치를 반환한다.", "정렬 전제가 필요하다.", "실패를 반환해야 한다."]]];
+const letters=['①','②','③','④','⑤'];let report='',filename='';const el=id=>document.getElementById(id);Q.forEach(([stem,opts,key,why],i)=>{let f=document.createElement('fieldset');let l=document.createElement('legend');l.textContent=(i+1)+'. '+stem;f.append(l);opts.forEach((o,j)=>{let label=document.createElement('label'),input=document.createElement('input');input.type=i<5?'radio':'checkbox';input.name='q'+i;input.value=j;label.append(input,document.createTextNode(' '+(i<5?'':letters[j]+' ')+o));f.append(label)});el('questions').append(f)});el('exam').onsubmit=e=>{e.preventDefault();let answers=Q.map((q,i)=>[...document.querySelectorAll('input[name=q'+i+']:checked')].map(x=>Number(x.value)));let bad=answers.findIndex((a,i)=>a.length!==(i<5?1:3));if(bad>=0){alert((bad+1)+'번 문항의 선택 개수를 확인하세요.');return}let name=el('student').value.trim();if(!name){alert('이름을 입력하세요.');return}let score=0,details=[];Q.forEach(([stem,opts,key,why],i)=>{let a=answers[i],ok=a.length===key.length&&key.every(k=>a.includes(k));if(ok)score+=10;let fmt=arr=>arr.map(j=>(i<5?'':letters[j]+' ')+opts[j]).join(', ');details.push(`${i+1}. ${stem} [${ok?'정답':'오답'}] (${ok?10:0}점)\n선택: ${fmt(a)}\n정답: ${fmt(key)}\n상세 해설:\n`+opts.map((o,j)=>`${i<5?o:letters[j]+' '+o}: ${why[j]}`).join('\n'))});let d=new Date(),pad=n=>String(n).padStart(2,'0'),stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds());filename=[el('sid').value,name,score,'26차시',stamp].join('_').replace(/[\\/:*?"<>|]/g,'_')+'.txt';report=`제26차시 탐색 방법 비교\n학번: ${el('sid').value}\n이름: ${name}\n점수: ${score}/100\n응시시각: ${d.toLocaleString('ko-KR')}\n\n`+details.join('\n\n');el('result').className='feedback';el('result').textContent=report;el('save').disabled=false;el('exam').querySelectorAll('input,button[type=submit]').forEach(x=>x.disabled=true)};el('save').onclick=()=>{let u=URL.createObjectURL(new Blob(['\ufeff',report],{type:'text/plain;charset=utf-8'}));let a=document.createElement('a');a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};async function copyCode(i){let t=el('code'+i).textContent;try{await navigator.clipboard.writeText(t)}catch(e){let a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}}
+
+
+
+
+
+
+const a26=[2,4,6,8,10,12,14];let l,b,lo,hi,lc,bc,ld,bd,lf,bf,lh,bh;function reset26(){l=-1;b=-1;lo=0;hi=6;lc=bc=0;lh=[];bh=[];ld=bd=lf=bf=false;draw26()}function draw26(){function cells(id,idx,found,excluded){el(id).innerHTML=a26.map((v,i)=>`<div style="padding:12px;min-width:42px;text-align:center;border:1px solid #64748b;border-radius:6px;color:#163b59;background:${i===idx?(found?'#b9e8cb':'#ffe6a0'):excluded(i)?'#e2e8f0':'white'}"><small>${i}</small><br><b>${v}</b></div>`).join('')}cells('linear26',l,lf,i=>i<l);cells('binary26',b,bf,i=>i<lo||i>hi);el('lt26').textContent='비교 '+lc+'회 · '+(ld?(lf?'성공: '+l:'실패: -1'):'탐색 중');el('bt26').textContent='비교 '+bc+'회 · '+(bd?(bf?'성공: '+b:'실패: -1'):'후보 범위 '+lo+' ~ '+hi);el('lh26').textContent='비교 순서: '+(lh.join(' → ')||'탐색 준비');el('bh26').textContent='비교 순서: '+(bh.join(' → ')||'탐색 준비');el('next26').disabled=(ld&&bd)||el('target26').value===''||!el('target26').checkValidity()}el('next26').onclick=()=>{let t=Number(el('target26').value);if(!ld){l++;lc++;lh.push(a26[l]);lf=a26[l]===t;ld=lf||l===6}if(!bd){b=Math.floor((lo+hi)/2);bc++;bh.push(a26[b]);bf=a26[b]===t;if(!bf){if(a26[b]<t)lo=b+1;else hi=b-1}bd=bf||lo>hi}draw26()};el('target26').oninput=reset26;el('reset26').onclick=()=>{el('target26').value=12;reset26()};reset26();</script></html>

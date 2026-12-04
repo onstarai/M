@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>2027 정보 제27차시 학습지도안</title><style> *{box-sizing:border-box}body{margin:0;background:#edf2f7;color:#172b40;font:16px/1.75 'Malgun Gothic',sans-serif}main{max-width:1000px;margin:auto;padding:24px}header{background:#163b59;color:white;padding:32px;border-radius:16px}h1{margin:0}section{background:white;padding:24px;margin:18px 0;border-radius:12px}h2{border-left:5px solid #087e8b;padding-left:12px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d8e1e9;padding:9px;text-align:left}th{background:#e4eff4}pre{background:#172b40;color:#fff;padding:16px;overflow:auto;border-radius:8px}button{background:#176b78;color:white;border:0;padding:10px 16px;border-radius:6px;cursor:pointer;margin:5px}input{padding:8px}label{display:block;padding:5px}fieldset{border:1px solid #d8e1e9;margin:14px 0;border-radius:8px} .feedback{white-space:pre-wrap;background:#edf2f7;padding:12px}nav{display:flex;flex-wrap:wrap;gap:12px;padding:12px}a{color:#176b78} @media print{button,nav{display:none}section{break-inside:auto}pre,fieldset{break-inside:avoid}body{background:white}header{background:white;color:black}}
+.decomp{margin:16px 0;padding:12px;border:1px solid #d8e1e9;border-radius:14px}.decomp svg{display:block;width:100%;height:auto;max-width:740px;margin:auto}.decomp figcaption{font-size:14px;color:#43596a}.sim{padding:20px;border:1px solid #c8dce3;border-radius:14px;background:#f6fafb}.simstep{background:white;border:1px solid #d8e1e9;border-radius:10px;padding:16px}.simstep strong{display:block;font-size:28px;color:#176b78}.simstep p{margin:4px 0}.down{text-align:center;color:#176b78;font-size:24px}.pack{display:inline-flex;gap:5px;padding:7px;margin:4px;border:1px solid #c8dce3;border-radius:6px}.snack{width:18px;height:18px;border-radius:50%;background:#176b78;display:inline-block}.snack.extra{background:#cbd5df}</style><main><header>2027 정보 · 개념기반 목표지향 수업<h1>27. 경우 나누기</h1>알고리즘과 프로그래밍 · 9정03-04 · 1학기 14주차</header><nav><a href="#goal">학습목표</a><a href="#concept">개념</a><a href="#practice">파이썬</a><a href="#quiz">형성평가</a><button onclick="print()">인쇄 / PDF 저장</button></nav><section><h2>01. 수업 시작 멘트</h2><p>수학에서는 정수를 홀수와 짝수로 나누어 성질을 증명합니다. 과학에서는 관찰 기준에 따라 물질을 분류하고, 정보과학에서는 조건의 참과 거짓에 따라 실행할 명령을 선택합니다. 오늘은 모든 경우를 빠짐없이 구분하는 방법을 탐구합니다.</p></section><section id="goal"><h2>02. 개념기반 학습목표</h2><p>연간계획 목표: 경우 나누기 결과를 설명하거나 시연한다. 평가 증거: 실습 산출물 및 관찰 기록.</p><ul><li>지식: 조건, 분류, 상호 배타성, 완전성을 설명한다.</li><li>기능: if, elif, else로 경우를 표현하고 경계값을 검사한다.</li><li>이해: 빠짐없고 겹치지 않는 분류가 정확한 해결에 기여함을 설명한다.</li><li>전이: 생활 속 분류 기준을 설계하고 검증한다.</li></ul><p><b>탐구 질문:</b> 조건의 순서가 결과를 바꿀 수 있을까?</p></section><section id="concept"><h2>03. 개념 상세 설명 — 경우 나누기</h2><p>전체 입력 집합을 해결 기준에 따라 부분집합으로 구분한다. 각 입력이 정확히 한 범주에 속하도록 설계하면 분류 결과가 명확해진다. 단, 여러 조건이 동시에 참일 수 있는 문제에서는 독립적인 if가 필요할 수도 있다.</p><table><tr><th>개념</th><th>의미와 예</th></tr><tr><td>조건 (Condition)</td><td>참 또는 거짓으로 판단하는 식: x &gt;= 80</td></tr><tr><td>상호 배타성 (Mutual exclusivity)</td><td>두 범주에 동시에 속하지 않음</td></tr><tr><td>완전성 (Exhaustiveness)</td><td>모든 가능한 입력을 포함함</td></tr><tr><td>경계값 (Boundary)</td><td>범주가 바뀌는 값: 60, 80</td></tr><tr><td>선택 구조 (Selection)</td><td>조건에 따라 실행 경로를 선택</td></tr><tr><td>경우의 수 (Counting)</td><td>가능한 경우의 개수; 독립 선택은 곱셈 원리 활용</td></tr></table><h3>핵심 원리 그림: 정수 점수 분류</h3><svg aria-label="점수 구간 분류" role="img" viewbox="0 0 640 170" width="100%"><rect fill="#163b59" height="38" rx="8" width="600" x="20" y="15"></rect><text fill="white" font-size="18" text-anchor="middle" x="320" y="40">유효한 점수 0~100</text><path d="M320 53 V75 H120 V92 M320 75 V92 M320 75 H520 V92" fill="none" stroke="#64748b" stroke-width="2"></path><g fill="#176b78"><rect height="55" rx="8" width="190" x="20" y="92"></rect><rect height="55" rx="8" width="190" x="225" y="92"></rect><rect height="55" rx="8" width="190" x="430" y="92"></rect></g><g fill="white" font-size="17" text-anchor="middle"><text x="115" y="115">0~59</text><text x="115" y="136">보충</text><text x="320" y="115">60~79</text><text x="320" y="136">기본</text><text x="525" y="115">80~100</text><text x="525" y="136">심화</text></g></svg><p>세 구간은 서로 겹치지 않고 0~100의 모든 정수를 포함한다. 범위 밖 입력은 별도로 처리한다. if-elif-else는 처음 참인 분기 하나만 실행한다.</p><h2>04. 본문 학습 내용</h2><h3>활동 1. 경우 나누기 모의실험</h3><div class="simcard"><label>점수 입력 <input id="score27" step="1" type="number" value="60"/></label><p><label>조건 순서 <select id="order27"><option value="good">80 이상 → 60 이상 (올바른 순서)</option><option value="bad">60 이상 → 80 이상 (오류 실험)</option></select></label></p><div id="bands27" style="display:flex;gap:8px;flex-wrap:wrap"></div><p aria-live="polite" id="trace27"></p><button id="next27">한 단계 판단</button> <button id="reset27">초기값 복원</button></div><p>80점에서 조건 순서를 바꾸어 결과를 비교하자. 넓은 조건을 먼저 검사하면 80 이상 분기에 도달하지 못한다.</p><h3>활동 2. 경계값 검증</h3><table><tr><th>입력</th><th>기대 결과</th></tr><tr><td>-1, 101</td><td>범위 오류</td></tr><tr><td>0, 59</td><td>보충</td></tr><tr><td>60, 79</td><td>기본</td></tr><tr><td>80, 100</td><td>심화</td></tr></table><h3>활동 3. 경우의 수</h3><p>상의 2종과 하의 3종을 각각 하나씩 선택하면 2×3=6가지이다. 중첩 반복문으로 모든 조합을 열거한다. 분류 문제와 조합 열거 문제의 차이를 설명한다.</p><h3>45분 교수·학습 과정</h3><table><tr><th>단계</th><th>시간</th><th>활동</th></tr><tr><td>도입</td><td>5분</td><td>홀짝 분류</td></tr><tr><td>탐구</td><td>10분</td><td>조건과 구간 설계</td></tr><tr><td>실습</td><td>15분</td><td>모의실험과 예제 1~3</td></tr><tr><td>평가</td><td>12분</td><td>형성평가</td></tr><tr><td>정리</td><td>3분</td><td>경계값과 조건 순서 발표</td></tr></table><p>예제 4~6은 확장 실습으로 활용한다.</p></section><section id="practice"><h2>05. 개념 관련 파이썬 코드 6개</h2><table><tr><th>예제</th><th>실습 주제</th></tr><tr><td>01</td><td>홀짝 분류</td></tr><tr><td>02</td><td>점수 구간 분류</td></tr><tr><td>03</td><td>조건 순서 오류</td></tr><tr><td>04</td><td>독립 조건과 선택 구조</td></tr><tr><td>05</td><td>조합 열거</td></tr><tr><td>06</td><td>경계값과 완전성 검증</td></tr></table><h3>예제 1. 홀짝 분류</h3><button onclick="copyCode(1)">코드 복사</button><pre id="code1">for n in [-3, 0, 7, 8]:
+    if n % 2 == 0:
+        print(n, "짝수")
+    else:
+        print(n, "홀수")</pre><p><b>상세 설명:</b> 정수를 2로 나눈 나머지가 0이면 짝수이다. 나머지 경우는 홀수이며 음수와 0도 포함한다.</p><b>실행 결과</b><pre>-3 홀수
+0 짝수
+7 홀수
+8 짝수
+</pre><p><b>확장 탐구:</b> -4와 11을 추가한다.</p><h3>예제 2. 점수 구간 분류</h3><button onclick="copyCode(2)">코드 복사</button><pre id="code2">def classify(x):
+    if not 0 &lt;= x &lt;= 100:
+        return "범위 오류"
+    elif x &gt;= 80:
+        return "심화"
+    elif x &gt;= 60:
+        return "기본"
+    else:
+        return "보충"
+for x in [59,60,79,80,101]:
+    print(x, classify(x))</pre><p><b>상세 설명:</b> 범위 검사를 먼저 하고 높은 기준부터 검사한다. elif는 앞 조건이 거짓일 때만 검사한다.</p><b>실행 결과</b><pre>59 보충
+60 기본
+79 기본
+80 심화
+101 범위 오류
+</pre><p><b>확장 탐구:</b> 0과 100을 추가한다.</p><h3>예제 3. 조건 순서 오류</h3><button onclick="copyCode(3)">코드 복사</button><pre id="code3">x = 85
+if x &gt;= 60:
+    print("기본")
+elif x &gt;= 80:
+    print("심화")
+else:
+    print("보충")</pre><p><b>상세 설명:</b> 85는 첫 조건을 만족하므로 기본이 출력된다. 80 이상 조건이 가려지는 논리 오류이다.</p><b>실행 결과</b><pre>기본
+</pre><p><b>확장 탐구:</b> 두 조건의 순서를 바꾸어 실행한다.</p><h3>예제 4. 독립 조건과 선택 구조</h3><button onclick="copyCode(4)">코드 복사</button><pre id="code4">n = 12
+if n % 2 == 0:
+    print("2의 배수")
+if n % 3 == 0:
+    print("3의 배수")</pre><p><b>상세 설명:</b> 두 조건은 동시에 참일 수 있다. 독립 if는 두 결과를 모두 출력한다. elif로 바꾸면 첫 결과만 출력된다.</p><b>실행 결과</b><pre>2의 배수
+3의 배수
+</pre><p><b>확장 탐구:</b> n을 9와 10으로 바꾼다.</p><h3>예제 5. 조합 열거</h3><button onclick="copyCode(5)">코드 복사</button><pre id="code5">tops = ["흰색", "파랑"]
+bottoms = ["검정", "회색", "갈색"]
+count = 0
+for top in tops:
+    for bottom in bottoms:
+        print(top, bottom)
+        count += 1
+print("총", count, "가지")</pre><p><b>상세 설명:</b> 바깥 반복 한 번마다 안쪽 반복이 3회 실행된다. 독립적인 두 선택의 경우의 수는 2×3이다.</p><b>실행 결과</b><pre>흰색 검정
+흰색 회색
+흰색 갈색
+파랑 검정
+파랑 회색
+파랑 갈색
+총 6 가지
+</pre><p><b>확장 탐구:</b> 상의 한 종류를 추가한다.</p><h3>예제 6. 경계값과 완전성 검증</h3><button onclick="copyCode(6)">코드 복사</button><pre id="code6">def classify(x):
+    if not 0 &lt;= x &lt;= 100:
+        return "범위 오류"
+    elif x &gt;= 80:
+        return "심화"
+    elif x &gt;= 60:
+        return "기본"
+    else:
+        return "보충"
+for x in range(101):
+    cases = [0 &lt;= x &lt; 60, 60 &lt;= x &lt; 80, 80 &lt;= x &lt;= 100]
+    assert sum(cases) == 1
+assert classify(-1) == "범위 오류"
+assert classify(101) == "범위 오류"
+assert classify(60) == "기본"
+assert classify(80) == "심화"
+print("검증 통과")</pre><p><b>상세 설명:</b> 불리언의 합이 1이면 정확히 한 조건이 참이다. 101개 정수 전체를 검사하여 겹침과 누락이 없는지 검증한다.</p><b>실행 결과</b><pre>검증 통과
+</pre><p><b>확장 탐구:</b> 구간 경계를 변경하고 오류를 관찰한다.</p></section><section><h2>06. 수업 마무리 멘트</h2><p>문학 속 인물은 갈림길에서 선택하고, 예술가는 색과 형태를 구분하여 조화를 만듭니다. 철학에서는 판단의 기준과 예외를 검토합니다. 오늘 배운 경우 나누기는 복잡한 세상을 이해하는 도구입니다. 다만 사람의 가치를 단순한 분류로 판단할 수 없다는 점도 기억합시다.</p></section><section id="quiz"><h2>07. 형성평가</h2><p>OX 5문항, 옳은 것 3개 고르기 5지선다 5문항. 각 10점, 총 100점. 복수선택은 정확히 세 정답을 모두 선택해야 정답이며 부분점수는 없습니다.</p><form id="exam"><label>학번 <input id="sid" inputmode="numeric" pattern="[0-9]+" required=""/></label><label>이름 <input id="student" required=""/></label><div id="questions"></div><button type="submit">제출 및 채점</button><button disabled="" id="save" type="button">결과 TXT 저장</button></form><div aria-live="polite" id="result"></div></section><section><h2>08. 학습 성찰</h2><p>경계값 0, 59, 60, 79, 80, 100과 범위 밖 값을 실험하고 조건이 빠짐없이 구분되는 이유를 설명하자.</p><textarea placeholder="실험 결과와 근거" rows="4" style="width:95%"></textarea></section></main><script>const Q=[["정수는 홀수와 짝수로 빠짐없이 구분된다.", ["O", "X"], [0], ["2로 나눈 나머지가 0 또는 1이다.", "2로 나눈 나머지가 0 또는 1이다."]], ["if-elif-else에서 참인 분기가 모두 실행된다.", ["O", "X"], [1], ["처음 참인 분기 하나만 실행된다.", "처음 참인 분기 하나만 실행된다."]], ["경계값은 분류 결과가 바뀌는 지점을 검사하는 데 유용하다.", ["O", "X"], [0], ["59와 60처럼 인접한 값을 검사하면 부등호 오류를 찾을 수 있다.", "59와 60처럼 인접한 값을 검사하면 부등호 오류를 찾을 수 있다."]], ["독립적인 if 두 개는 동시에 실행될 수 없다.", ["O", "X"], [1], ["두 조건이 모두 참이면 두 본문이 실행된다.", "두 조건이 모두 참이면 두 본문이 실행된다."]], ["상의 2종과 하의 3종을 하나씩 선택하면 6가지이다.", ["O", "X"], [0], ["독립 선택이므로 2×3=6이다.", "독립 선택이므로 2×3=6이다."]], ["정수 0~100을 보충 0~59, 기본 60~79, 심화 80~100으로 분류할 때 옳은 것 3개", ["60은 기본", "80은 기본", "100은 심화", "59는 보충", "0은 범위 밖"], [0, 2, 3], ["기본의 하한이다.", "심화의 하한이다.", "심화의 상한이다.", "보충의 상한이다.", "유효 범위의 하한이다."]], ["경우 나누기 설계에 관한 옳은 것 3개", ["모든 입력을 고려한다", "겹치지 않는 범주를 설계할 수 있다", "경계값은 검사할 필요 없다", "조건 순서는 항상 무관하다", "분류 기준을 명확히 정한다"], [0, 1, 4], ["누락을 방지한다.", "단일 분류에 적합하다.", "경계에서 오류가 생기기 쉽다.", "elif는 순서에 영향을 받는다.", "일관된 판단을 돕는다."]], ["x=12일 때 옳은 것 3개", ["x%2==0은 참", "x%3==0은 참", "x%5==0은 참", "독립 if로 2와 3의 배수 모두 출력 가능", "x는 홀수"], [0, 1, 3], ["12는 2로 나누어진다.", "12는 3으로 나누어진다.", "나머지는 2이다.", "두 조건이 참이다.", "짝수이다."]], ["점수 분류 코드에서 옳은 것 3개", ["범위 오류를 먼저 검사할 수 있다", "60 이상을 먼저 검사하면 85는 반드시 심화이다", "80 이상을 먼저 검사하면 85는 심화이다", "else는 앞 조건이 모두 거짓일 때 실행된다", "elif는 앞 if가 참이어도 실행된다"], [0, 2, 3], ["유효 입력을 제한한다.", "기본 분기가 먼저 실행된다.", "심화 분기가 선택된다.", "남은 경우를 처리한다.", "앞 분기가 참이면 건너뛴다."]], ["검증과 조합 열거에 관한 옳은 것 3개", ["상의 3종 하의 4종이면 7가지", "중첩 반복으로 조합 열거 가능", "경계값 59와 60을 함께 검사할 수 있다", "정수 0~100은 100개이다", "assert로 기대 결과 확인 가능"], [1, 2, 4], ["곱셈 원리로 12가지이다.", "각 쌍을 생성한다.", "범주 전환을 확인한다.", "양 끝 포함 101개이다.", "조건이 거짓이면 오류가 발생한다."]]];
+const letters=['①','②','③','④','⑤'];let report='',filename='';const el=id=>document.getElementById(id);Q.forEach(([stem,opts,key,why],i)=>{let f=document.createElement('fieldset');let l=document.createElement('legend');l.textContent=(i+1)+'. '+stem;f.append(l);opts.forEach((o,j)=>{let label=document.createElement('label'),input=document.createElement('input');input.type=i<5?'radio':'checkbox';input.name='q'+i;input.value=j;label.append(input,document.createTextNode(' '+(i<5?'':letters[j]+' ')+o));f.append(label)});el('questions').append(f)});el('exam').onsubmit=e=>{e.preventDefault();let answers=Q.map((q,i)=>[...document.querySelectorAll('input[name=q'+i+']:checked')].map(x=>Number(x.value)));let bad=answers.findIndex((a,i)=>a.length!==(i<5?1:3));if(bad>=0){alert((bad+1)+'번 문항의 선택 개수를 확인하세요.');return}let name=el('student').value.trim();if(!name){alert('이름을 입력하세요.');return}let score=0,details=[];Q.forEach(([stem,opts,key,why],i)=>{let a=answers[i],ok=a.length===key.length&&key.every(k=>a.includes(k));if(ok)score+=10;let fmt=arr=>arr.map(j=>(i<5?'':letters[j]+' ')+opts[j]).join(', ');details.push(`${i+1}. ${stem} [${ok?'정답':'오답'}] (${ok?10:0}점)\n선택: ${fmt(a)}\n정답: ${fmt(key)}\n상세 해설:\n`+opts.map((o,j)=>`${i<5?o:letters[j]+' '+o}: ${why[j]}`).join('\n'))});let d=new Date(),pad=n=>String(n).padStart(2,'0'),stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds());filename=[el('sid').value,name,score,'27차시',stamp].join('_').replace(/[\\/:*?"<>|]/g,'_')+'.txt';report=`제27차시 경우 나누기\n학번: ${el('sid').value}\n이름: ${name}\n점수: ${score}/100\n응시시각: ${d.toLocaleString('ko-KR')}\n\n`+details.join('\n\n');el('result').className='feedback';el('result').textContent=report;el('save').disabled=false;el('exam').querySelectorAll('input,button[type=submit]').forEach(x=>x.disabled=true)};el('save').onclick=()=>{let u=URL.createObjectURL(new Blob(['\ufeff',report],{type:'text/plain;charset=utf-8'}));let a=document.createElement('a');a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};async function copyCode(i){let t=el('code'+i).textContent;try{await navigator.clipboard.writeText(t)}catch(e){let a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}}
+
+
+
+
+
+
+let steps27=[],pos27=0;function reset27(){pos27=0;let x=Number(el('score27').value),good=el('order27').value==='good';steps27=[];if(el('score27').value===''||!Number.isInteger(x)){steps27=['정수를 입력하세요.']}else if(x<0||x>100){steps27=['범위 검사: 실패 → 범위 오류']}else{steps27=['범위 검사: 통과'];let a=good?[[80,'심화'],[60,'기본']]:[[60,'기본'],[80,'심화']];let hit=false;for(let [v,label] of a){steps27.push(x+' ≥ '+v+' : '+(x>=v?'참 → '+label:'거짓'));if(x>=v){hit=true;break}}if(!hit)steps27.push('else → 보충')}draw27()}function draw27(){el('bands27').innerHTML=['보충','기본','심화'].map((v,i)=>`<div style="padding:14px;border:1px solid #64748b;border-radius:8px;background:${pos27===steps27.length&&steps27.at(-1).endsWith(v)?'#b9e8cb':'#e2e8f0'};color:#163b59">${['0~59','60~79','80~100'][i]}<br>${v}</div>`).join('');el('trace27').textContent=pos27?steps27.slice(0,pos27).join(' / '):'판단 준비';el('next27').disabled=pos27>=steps27.length}el('next27').onclick=()=>{pos27++;draw27()};el('score27').oninput=reset27;el('order27').onchange=reset27;el('reset27').onclick=()=>{el('score27').value=60;el('order27').value='good';reset27()};reset27();</script></html>
